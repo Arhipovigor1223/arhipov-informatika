@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Результати опитування друзів</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<style>
+body{font-family:Arial, sans-serif;margin:40px;background:#f5f5f5}
+h1,h2{text-align:center}
+.container{max-width:900px;margin:auto;background:white;padding:30px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1)}
+.section{margin-top:40px}
+ul{line-height:1.8}
+canvas{margin-top:20px}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Опитування серед друзів</h1>
+<p>Було проведено невелике опитування серед друзів щодо популярних сайтів та соціальних мереж.</p>
+
+<div class="section">
+<h2>Популярні сайти</h2>
+<canvas id="sitesChart"></canvas>
+</div>
+
+<div class="section">
+<h2>Популярні соціальні мережі</h2>
+<canvas id="socialChart"></canvas>
+</div>
+
+<div class="section">
+<h2>Портрет цільової аудиторії</h2>
+<ul>
+<li><b>Вік:</b> 15–18 років</li>
+<li><b>Стать:</b> 80% чоловіки, 20% жінки</li>
+<li><b>Місце проживання:</b> міські жителі</li>
+<li><b>Сімейний стан:</b> неодружені</li>
+<li><b>Освіта:</b> школярі або студенти</li>
+<li><b>Зайнятість:</b> навчання</li>
+<li><b>Фінансовий статус:</b> залежні від батьків</li>
+<li><b>Основні інтереси:</b> відео, соціальні мережі, онлайн‑спілкування</li>
+</ul>
+</div>
+</div>
+
+<script>
+const sitesChart = new Chart(document.getElementById('sitesChart'),{
+ type:'bar',
+ data:{
+ labels:['YouTube','Вікіпедія','Twitch'],
+ datasets:[{label:'Кількість користувачів',data:[4,3,1]}]
+ }
+});
+
+const socialChart = new Chart(document.getElementById('socialChart'),{
+ type:'bar',
+ data:{
+ labels:['Telegram','Instagram','TikTok'],
+ datasets:[{label:'Кількість користувачів',data:[6,3,5]}]
+ }
+});
+</script>
+<footer style="text-align:center;margin-top:40px;font-size:14px;color:#555">Автор: Архипов Ігор</footer>
+</body>
+</html>
